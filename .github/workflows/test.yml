@@ -24,12 +24,11 @@ on:
       main_py_ver:
         description: "Main python version for coverage/tmate."
         type: choice
-        default: "3.11"
+        default: "3.12"
         options:
+          - "3.14"
+          - "3.13"
           - "3.12"
-          - "3.11"
-          - "3.10"
-          - "3.9"
       main_setup_type:
         description: "Setup type for coverage."
         type: choice
@@ -52,7 +51,7 @@ on:
 env:
   main_branch: ${{ inputs.main_branch || 'main' }}
   main_os: ${{ inputs.main_os || 'ubuntu-latest' }}
-  main_py_ver: ${{ inputs.main_py_ver || '3.11' }}
+  main_py_ver: ${{ inputs.main_py_ver || '3.12' }}
   main_setup_type: ${{ inputs.main_setup_type || 'poetry' }}
   tmate: ${{ inputs.tmate || 'false' }}
   head_python_action: ${{ inputs.head_python_action || 'false' }}
@@ -63,7 +62,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest,macos-latest]
-        python-version: ["3.12","3.11","3.10"]
+        python-version: ["3.14","3.13","3.12"]
         setup-type: ["poetry","uv","pip"]
     permissions:
       contents: write
